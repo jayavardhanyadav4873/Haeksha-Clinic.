@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | Haeksha Clinic</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .booking-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+        }
+        form label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .submit-options {
+            display: flex;
+            margin-top: 20px;
+        }
+        .btn-submit {
+            background: var(--primary-color);
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            text-align: center;
+        }
+        .btn-submit:hover { 
+            background: #0a6c6c; 
+            box-shadow: var(--shadow-md);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="contact-info">
+                <span><i class="fa-solid fa-phone"></i> +91 7842480808</span>
+                <span><i class="fa-solid fa-envelope"></i> jayavardhanyadav4873@gmail.com</span>
+                <span><i class="fa-solid fa-clock"></i> Mon to Sat | 9:00 a.m. - 10:00 p.m.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header" style="position: static;">
+        <div class="container header-inner">
+            <div class="logo">
+                <h1>Haeksha Clinic<span>.</span></h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="appointment.html" class="btn-primary no-margin active" style="background:#0a6c6c;">Book Appointment</a>
+            </div>
+        </div>
+    </header>
+
+    <div style="background: var(--bg-color); padding: 60px 20px;">
+        <div class="booking-container">
+            <h2 style="text-align: center; font-size: 32px; color: var(--dark-text); margin-bottom: 10px;">Schedule Your Visit</h2>
+            <p style="text-align: center; color: var(--light-text); margin-bottom: 40px;">Fill out the details below. Once submitted, your appointment request will be automatically dispatched to our clinic network.</p>
+            
+            <form id="bookingForm" class="contact-form">
+                <!-- Using FormSubmit for background email routing -->
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_subject" value="New Website Appointment Request!">
+                <input type="hidden" name="_template" value="table">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Patient Name</label>
+                        <input type="text" id="name" name="Name" required placeholder="E.g. Jane Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Patient Age</label>
+                        <input type="number" id="age" name="Age" required placeholder="E.g. 29">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="Phone" required placeholder="Mobile Number">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="Email" required placeholder="your.email@example.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Appointment Date</label>
+                        <input type="date" id="date" name="Date" required>
+                    </div>
+                </div>
+
+                <div class="submit-options">
+                    <button type="button" class="btn-submit" onclick="submitAppointment()" id="submitBtn">
+                        Submit Appointment Request
+                    </button>
+                </div>
+                <p id="error-msg" style="color:red; margin-top:15px; text-align:center; display:none;">Please fill in all details before submitting.</p>
+                <p id="success-msg" style="color:var(--primary-color); font-weight:600; margin-top:15px; text-align:center; display:none;">Request submitted successfully! Redirecting...</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer" style="padding-top: 40px;">
+        <div class="footer-bottom">
+            <div class="container">
+                <p>Copyright 2026 Haeksha Clinic. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set today's date as default
+        document.getElementById('date').valueAsDate = new Date();
+
+        function validateForm() {
+            const fields = ['name', 'age', 'phone', 'email', 'date'];
+            for(let f of fields) {
+                if(!document.getElementById(f).value.trim()) {
+                    document.getElementById('error-msg').style.display = 'block';
+                    return false;
+                }
+            }
+            document.getElementById('error-msg').style.display = 'none';
+            return true;
+        }
+
+        function getMessageBody() {
+            return `*New Appointment Request - Haeksha Clinic*%0A%0A` +
+                   `*Name:* ${document.getElementById('name').value}%0A` +
+                   `*Age:* ${document.getElementById('age').value}%0A` +
+                   `*Phone:* ${document.getElementById('phone').value}%0A` +
+                   `*Email:* ${document.getElementById('email').value}%0A` +
+                   `*Date Requested:* ${document.getElementById('date').value}`;
+        }
+
+        async function submitAppointment() {
+            if(!validateForm()) return;
+            
+            const btn = document.getElementById('submitBtn');
+            btn.innerHTML = 'Submitting... <i class="fa-solid fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            // Gather Data
+            const formData = new FormData(document.getElementById('bookingForm'));
+
+            // 1. Send silent background email using free FormSubmit API
+            try {
+                await fetch('https://formsubmit.co/ajax/jayavardhanyadav4873@gmail.com', {
+                    method: 'POST',
+                    headers: { 
+                        'Accept': 'application/json'
+                    },
+                    body: formData
+                });
+            } catch (err) {
+                console.log("Email background error: ", err);
+                // Proceed to WhatsApp anyway if email fetch had a CORS/Network issue
+            }
+
+            document.getElementById('success-msg').style.display = 'block';
+            
+            // 2. Automated WhatsApp Opening
+            setTimeout(() => {
+                const phone = "917842480808"; 
+                const text = getMessageBody();
+                window.location.href = `https://wa.me/${phone}?text=${text}`;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
